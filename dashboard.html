@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Welcome</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--bg-card);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        .dashboard-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .dashboard-card {
+            padding: 2rem;
+            background: var(--bg-card);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+        .dashboard-card h3 {
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        .dashboard-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        .logout-btn {
+            padding: 0.5rem 1.5rem;
+            background: var(--btn-primary-bg);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .logout-btn:hover {
+            background: var(--btn-primary-hover);
+            transform: translateY(-1px);
+        }
+        .user-info {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="theme-icon">🌙</span>
+    </button>
+
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <div>
+                <h1>Welcome to Dashboard</h1>
+                <p class="user-info">Logged in as: <strong id="userEmail"></strong></p>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <div class="dashboard-content">
+            <div class="dashboard-card">
+                <h3>✓ Login Successful</h3>
+                <p>You have successfully logged in to the application. Your session is active and secure.</p>
+            </div>
+            <div class="dashboard-card">
+                <h3>🎨 Theme Toggle</h3>
+                <p>Try the theme toggle button in the top right to switch between light and dark modes. Your preference is saved automatically.</p>
+            </div>
+            <div class="dashboard-card">
+                <h3>🔒 Secure Session</h3>
+                <p>Your session is securely managed and will persist across page reloads until you logout.</p>
+            </div>
+            <div class="dashboard-card">
+                <h3>📱 Responsive Design</h3>
+                <p>This application works seamlessly across all devices - desktop, tablet, and mobile.</p>
+            </div>
+            <div class="dashboard-card">
+                <h3>♿ Accessible</h3>
+                <p>Built with accessibility in mind, supporting keyboard navigation and screen readers.</p>
+            </div>
+            <div class="dashboard-card">
+                <h3>🚀 Modern Stack</h3>
+                <p>Pure HTML, CSS, and JavaScript - no build step required. Fast, lightweight, and maintainable.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check if user is logged in
+        if (!sessionStorage.getItem('isLoggedIn')) {
+            window.location.href = 'index.html';
+        }
+
+        // Display user email
+        const userEmail = sessionStorage.getItem('userEmail');
+        if (userEmail) {
+            document.getElementById('userEmail').textContent = userEmail;
+        }
+
+        // Logout function
+        function logout() {
+            sessionStorage.clear();
+            window.location.href = 'index.html';
+        }
+
+        // Theme management
+        class ThemeManager {
+            constructor() {
+                this.themeToggle = document.getElementById('themeToggle');
+                this.themeIcon = document.querySelector('.theme-icon');
+                this.init();
+            }
+
+            init() {
+                const savedTheme = localStorage.getItem('theme') || 'light';
+                this.setTheme(savedTheme);
+                this.themeToggle.addEventListener('click', () => this.toggleTheme());
+            }
+
+            setTheme(theme) {
+                document.documentElement.setAttribute('data-theme', theme);
+                localStorage.setItem('theme', theme);
+                this.updateIcon(theme);
+            }
+
+            toggleTheme() {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                this.setTheme(newTheme);
+            }
+
+            updateIcon(theme) {
+                this.themeIcon.textContent = theme === 'light' ? '🌙' : '☀️';
+            }
+        }
+
+        new ThemeManager();
+    </script>
+</body>
+</html>
